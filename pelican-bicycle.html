@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹈鹕骑单车 · Pelican on a Bicycle</title>
+<style>
+  :root {
+    --paper: #e9dfcd;
+    --ink: #223c3c;
+    --cream: #fff8e9;
+    --coral: #db6754;
+    --mustard: #eeb34b;
+    --teal: #2f6663;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(1300px 760px at 50% 18%, #f8efdf 0%, #eadfcb 54%, #ddd1bb 100%);
+  }
+
+  .stage {
+    width: 100%;
+    min-height: 100svh;
+    padding: clamp(0px, 2.2vw, 32px);
+    display: grid;
+    place-items: center;
+  }
+
+  #scene {
+    display: block;
+    width: min(100%, 1500px);
+    height: auto;
+    max-height: calc(100svh - clamp(0px, 4.4vw, 64px));
+    border-radius: clamp(0px, 1.8vw, 24px);
+    box-shadow:
+      0 34px 80px rgba(49, 57, 45, 0.22),
+      0 2px 0 rgba(255, 255, 255, 0.55) inset;
+    overflow: hidden;
+  }
+
+  /* ---- ambient looping motion ---- */
+  .cloud {
+    animation: cloudFloat 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .cloud-b { animation-duration: 21s; animation-delay: -4s; }
+  .cloud-c { animation-duration: 26s; animation-delay: -9s; }
+
+  @keyframes cloudFloat {
+    from { transform: translateX(-9px); }
+    to   { transform: translateX(19px); }
+  }
+
+  .sky-birds {
+    animation: birdFloat 6s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .sky-birds-b {
+    animation-duration: 8s;
+    animation-delay: -2.5s;
+  }
+
+  @keyframes birdFloat {
+    from { transform: translateY(1px); }
+    to   { transform: translateY(-7px); }
+  }
+
+  .road-dashes {
+    stroke-dasharray: 76 54;
+    animation: dashFlow 0.46s linear infinite;
+    will-change: stroke-dashoffset;
+  }
+
+  @keyframes dashFlow {
+    to { stroke-dashoffset: 130; }
+  }
+
+  .chain-line {
+    stroke-dasharray: 8 5;
+    animation: chainFlow 0.5s linear infinite;
+  }
+
+  @keyframes chainFlow {
+    to { stroke-dashoffset: -26; }
+  }
+
+  .eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 7.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    95%, 97%      { transform: scaleY(0.08); }
+  }
+
+  .foreground-grass {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: grassSway 6.5s ease-in-out infinite alternate;
+  }
+  .grass-right {
+    animation-duration: 8s;
+    animation-delay: -3s;
+  }
+
+  @keyframes grassSway {
+    from { transform: rotate(-1.15deg); }
+    to   { transform: rotate(1.25deg); }
+  }
+
+  .sun-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: haloBreathe 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes haloBreathe {
+    from { transform: scale(0.97); opacity: 0.8; }
+    to   { transform: scale(1.04); opacity: 1; }
+  }
+
+  @media (max-width: 640px) {
+    body { overflow: auto; }
+    .stage { padding: 0; }
+    #scene {
+      border-radius: 0;
+      max-height: 100svh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloud,
+    .sky-birds,
+    .road-dashes,
+    .chain-line,
+    .eye,
+    .foreground-grass,
+    .sun-halo {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <svg id="scene" viewBox="0 0 1200 760" role="img" aria-labelledby="sceneTitle sceneDesc" preserveAspectRatio="xMidYMid meet">
+    <title id="sceneTitle">鹈鹕骑单车</title>
+    <desc id="sceneDesc">一只戴着珊瑚色头盔、围着红色围巾的鹈鹕，骑着一辆青绿色复古自行车穿过暖色调的乡间公路。</desc>
+
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9dcbcb"/>
+        <stop offset="0.34" stop-color="#c7dfd6"/>
+        <stop offset="0.62" stop-color="#eee9d3"/>
+        <stop offset="0.84" stop-color="#f6e3c4"/>
+        <stop offset="1" stop-color="#f2d5ae"/>
+      </linearGradient>
+
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffe8b9" stop-opacity="0.95"/>
+        <stop offset="0.38" stop-color="#ffd792" stop-opacity="0.58"/>
+        <stop offset="1" stop-color="#ffd792" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#62666c"/>
+        <stop offset="0.45" stop-color="#565b61"/>
+        <stop offset="1" stop-color="#484d54"/>
+      </linearGradient>
+
+      <linearGradient id="plumageGrad" x1="0.15" y1="0.05" x2="0.8" y2="1">
+        <stop offset="0" stop-color="#fffdf2"/>
+        <stop offset="0.58" stop-color="#fff6e3"/>
+        <stop offset="1" stop-color="#ecdbc0"/>
+      </linearGradient>
+
+      <linearGradient id="wingGrad" x1="0" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stop-color="#fffdf4"/>
+        <stop offset="0.7" stop-color="#f8edd9"/>
+        <stop offset="1" stop-color="#e7d3b4"/>
+      </linearGradient>
+
+      <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="0.5">
+        <stop offset="0" stop-color="#f8c06a"/>
+        <stop offset="0.55" stop-color="#f0a64f"/>
+        <stop offset="1" stop-color="#e68d3c"/>
+      </linearGradient>
+
+      <linearGradient id="pouchGrad" x1="0.1" y1="0" x2="0.75" y2="1">
+        <stop offset="0" stop-color="#f7c078"/>
+        <stop offset="0.55" stop-color="#f0a35a"/>
+        <stop offset="1" stop-color="#db8841"/>
+      </linearGradient>
+
+      <linearGradient id="helmetGrad" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="#e67d66"/>
+        <stop offset="1" stop-color="#c65043"/>
+      </linearGradient>
+
+      <linearGradient id="saddleGrad" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="#8a5840"/>
+        <stop offset="1" stop-color="#633a2a"/>
+      </linearGradient>
+
+      <filter id="shadowBlur" x="-50%" y="-100%" width="200%" height="300%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+
+      <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="12"/>
+      </filter>
+
+      <style>
+        .outline { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+        .frame-outline { fill: none; stroke: #203a3a; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+        .frame-tube { fill: none; stroke: #2f6663; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+        .leg-outline { fill: none; stroke: #203a3a; stroke-linecap: round; stroke-linejoin: round; }
+        .leg-stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      </style>
+    </defs>
+
+    <!-- ░░ SKY ░░ -->
+    <rect width="1200" height="760" fill="url(#skyGrad)"/>
+
+    <g id="sun">
+      <circle class="sun-halo" cx="966" cy="150" r="205" fill="url(#sunGlow)"/>
+      <circle cx="966" cy="150" r="64" fill="#ffd68f"/>
+      <circle cx="966" cy="150" r="78" fill="none" stroke="#ffefc8" stroke-width="1.5" stroke-opacity="0.35"/>
+    </g>
+
+    <g id="clouds" fill="#fff8ea">
+      <g transform="translate(166 164)">
+        <g class="cloud cloud-a" opacity="0.82">
+          <ellipse cx="3" cy="38" rx="93" ry="12" fill="#e6d3b9" opacity="0.35"/>
+          <ellipse cx="0" cy="24" rx="91" ry="21"/>
+          <circle cx="-43" cy="3" r="27"/>
+          <circle cx="-9" cy="-14" r="38"/>
+          <circle cx="34" cy="-3" r="30"/>
+          <circle cx="66" cy="13" r="21"/>
+        </g>
+      </g>
+      <g transform="translate(561 94) scale(0.66)">
+        <g class="cloud cloud-b" opacity="0.6">
+          <ellipse cx="0" cy="34" rx="80" ry="10" fill="#e6d3b9" opacity="0.35"/>
+          <ellipse cx="0" cy="22" rx="80" ry="17"/>
+          <circle cx="-39" cy="3" r="23"/>
+          <circle cx="-8" cy="-13" r="32"/>
+          <circle cx="29" cy="-2" r="25"/>
+          <circle cx="58" cy="12" r="17"/>
+        </g>
+      </g>
+      <g transform="translate(1102 244) scale(0.48)">
+        <g class="cloud cloud-c" opacity="0.5">
+          <ellipse cx="0" cy="29" rx="72" ry="9" fill="#e6d3b9" opacity="0.35"/>
+          <ellipse cx="0" cy="19" rx="71" ry="15"/>
+          <circle cx="-33" cy="3" r="20"/>
+          <circle cx="-5" cy="-11" r="28"/>
+          <circle cx="29" cy="-1" r="22"/>
+          <circle cx="53" cy="10" r="15"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="skyBirds" fill="none" stroke="#6c8a83" stroke-width="2.4" stroke-linecap="round" opacity="0.52">
+      <g class="sky-birds" transform="translate(322 173)">
+        <path d="M 0 0 Q 9 -9 18 0 Q 27 -9 36 0"/>
+      </g>
+      <g class="sky-birds sky-birds-b" transform="translate(371 145) scale(0.7)">
+        <path d="M 0 0 Q 9 -9 18 0 Q 27 -9 36 0"/>
+      </g>
+      <g class="sky-birds sky-birds-b" transform="translate(212 113) scale(0.5)">
+        <path d="M 0 0 Q 9 -9 18 0 Q 27 -9 36 0"/>
+      </g>
+    </g>
+
+    <!-- ░░ LAYERED COUNTRYSIDE ░░ -->
+    <path d="M -40 472
+             C 70 420 142 448 230 424
+             C 322 398 386 442 474 418
+             C 560 394 626 432 712 410
+             C 798 388 874 425 958 402
+             C 1044 378 1130 410 1240 386
+             L 1240 576 L -40 576 Z"
+          fill="#b5ccb0"/>
+
+    <path d="M 230 424 C 322 398 386 442 474 418 C 560 394 626 432 712 410 C 798 388 874 425 958 402"
+          fill="none" stroke="#dbe7cd" stroke-width="2.5" stroke-opacity="0.32"/>
+
+    <path d="M -40 522
+             C 70 482 154 508 250 480
+             C 346 452 424 498 520 474
+             C 616 450 696 492 790 470
+             C 886 448 968 488 1060 464
+             C 1140 443 1192 462 1240 450
+             L 1240 632 L -40 632 Z"
+          fill="#87ab8e"/>
+
+    <g id="distantTrees">
+      <g transform="translate(116 468)">
+        <rect x="-4" y="19" width="8" height="61" rx="4" fill="#597762"/>
+        <circle cx="0" cy="-2" r="30" fill="#789a7b"/>
+        <circle cx="-21" cy="12" r="20" fill="#6e9073"/>
+        <circle cx="20" cy="10" r="23" fill="#83a585"/>
+        <circle cx="4" cy="-19" r="18" fill="#8dad8e"/>
+      </g>
+      <g transform="translate(188 489) scale(0.72)">
+        <rect x="-3" y="15" width="6" height="56" rx="3" fill="#5e7b66"/>
+        <circle cx="0" cy="0" r="25" fill="#729577"/>
+        <circle cx="-16" cy="13" r="16" fill="#668a6d"/>
+        <circle cx="17" cy="11" r="18" fill="#7fa283"/>
+      </g>
+      <g transform="translate(1074 478) scale(0.82)">
+        <rect x="-4" y="17" width="8" height="59" rx="4" fill="#5b7964"/>
+        <circle cx="0" cy="-3" r="29" fill="#769879"/>
+        <circle cx="-20" cy="11" r="18" fill="#6a8e71"/>
+        <circle cx="20" cy="9" r="21" fill="#82a486"/>
+      </g>
+      <g transform="translate(1140 495) scale(0.58)">
+        <rect x="-3" y="14" width="6" height="48" rx="3" fill="#5d7a65"/>
+        <circle cx="0" cy="0" r="23" fill="#7a9d7f"/>
+        <circle cx="15" cy="10" r="16" fill="#85a789"/>
+      </g>
+    </g>
+
+    <path d="M -40 574
+             C 80 542 190 566 298 546
+             C 408 526 500 556 606 540
+             C 714 524 812 550 920 532
+             C 1028 514 1126 540 1240 522
+             L 1240 664 L -40 664 Z"
+          fill="#729b7e"/>
+
+    <g fill="none" stroke="#9cba9c" stroke-width="2" stroke-linecap="round" opacity="0.26">
+      <path d="M -20 602 C 118 578 214 596 342 578"/>
+      <path d="M 410 606 C 540 586 620 604 744 584"/>
+      <path d="M 840 596 C 966 572 1084 592 1212 570"/>
+    </g>
+
+    <!-- ░░ ROAD ░░ -->
+    <path d="M -20 626
+             C 260 616 640 634 1220 624
+             L 1220 780 L -20 780 Z"
+          fill="url(#roadGrad)"/>
+    <path d="M -20 626 C 260 616 640 634 1220 624"
+          fill="none" stroke="#f2e3c6" stroke-width="2.4" stroke-opacity="0.4"/>
+    <path class="road-dashes" d="M -80 724 L 1280 724"
+          fill="none" stroke="#f3e4c7" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+    <g fill="none" stroke="#9fa0a1" stroke-width="1.5" stroke-linecap="round" opacity="0.14">
+      <path d="M 62 656 C 166 654 219 658 315 656"/>
+      <path d="M 476 670 C 570 668 660 672 760 669"/>
+      <path d="M 856 686 C 950 682 1044 688 1144 684"/>
+      <path d="M 188 700 C 288 696 368 702 458 698"/>
+      <path d="M 690 744 C 790 740 900 746 1010 742"/>
+    </g>
+
+    <!-- ░░ WILD VERGE ░░ -->
+    <g id="wildflowers" stroke-linecap="round">
+      <g transform="translate(86 630)">
+        <path d="M 0 0 C -5 -21 2 -35 0 -52" fill="none" stroke="#3d684f" stroke-width="2.2"/>
+        <circle cx="-2" cy="-55" r="8" fill="#dc6b55"/>
+        <circle cx="7" cy="-50" r="6.5" fill="#dc6b55"/>
+        <circle cx="-9" cy="-49" r="6.5" fill="#dc6b55"/>
+        <circle cx="-1" cy="-53" r="2.6" fill="#3c4a3b"/>
+      </g>
+      <g transform="translate(112 632)">
+        <path d="M 0 0 C 3 -14 -2 -23 2 -34" fill="none" stroke="#437056" stroke-width="1.8"/>
+        <circle cx="2" cy="-37" r="4" fill="#f5e8c9"/>
+        <circle cx="7" cy="-39" r="3" fill="#f5e8c9"/>
+        <circle cx="-3" cy="-39" r="3" fill="#f5e8c9"/>
+        <circle cx="2" cy="-39" r="2" fill="#e4a83e"/>
+      </g>
+      <g stroke="#416d53" fill="none">
+        <path d="M 57 630 C 52 610 55 598 48 586" stroke-width="1.8"/>
+        <path d="M 65 631 C 70 610 66 600 72 588" stroke-width="1.6"/>
+        <path d="M 132 630 C 128 608 136 596 131 578" stroke-width="1.8"/>
+        <path d="M 144 631 C 149 615 145 603 153 589" stroke-width="1.5"/>
+        <path d="M 326 626 C 321 608 329 598 323 583" stroke-width="1.7"/>
+        <path d="M 338 627 C 345 609 338 598 346 586" stroke-width="1.4"/>
+        <path d="M 1048 626 C 1042 607 1051 596 1046 582" stroke-width="1.9"/>
+        <path d="M 1062 628 C 1069 611 1061 600 1070 589" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(1079 624)">
+        <path d="M 0 0 C -4 -17 3 -28 0 -42" fill="none" stroke="#3f6b51" stroke-width="2"/>
+        <circle cx="-1" cy="-45" r="6.7" fill="#dc6b55"/>
+        <circle cx="6" cy="-41" r="5.4" fill="#dc6b55"/>
+        <circle cx="-8" cy="-40" r="5.4" fill="#dc6b55"/>
+        <circle cx="0" cy="-43" r="2.2" fill="#3c4a3b"/>
+      </g>
+      <g transform="translate(1122 628)">
+        <path d="M 0 0 C 2 -13 -2 -21 1 -31" fill="none" stroke="#437056" stroke-width="1.7"/>
+        <circle cx="1" cy="-34" r="3.8" fill="#f5e8c9"/>
+        <circle cx="6" cy="-36" r="2.8" fill="#f5e8c9"/>
+        <circle cx="-4" cy="-36" r="2.8" fill="#f5e8c9"/>
+        <circle cx="1" cy="-36" r="1.8" fill="#e4a83e"/>
+      </g>
+    </g>
+
+    <!-- ░░ CONTACT SHADOWS ░░ -->
+    <g id="groundShadows">
+      <ellipse cx="628" cy="694" rx="338" ry="17" fill="#263a3c" opacity="0.22" filter="url(#shadowBlur)"/>
+      <ellipse cx="402" cy="690" rx="62" ry="8" fill="#263638" opacity="0.24" filter="url(#shadowBlur)"/>
+      <ellipse cx="852" cy="690" rx="62" ry="8" fill="#263638" opacity="0.24" filter="url(#shadowBlur)"/>
+    </g>
+
+    <!-- ░░ WHEELS ░░ -->
+    <g id="rearWheel">
+      <circle cx="402" cy="566" r="120" fill="none" stroke="#252e31" stroke-width="17"/>
+      <circle cx="402" cy="566" r="110" fill="none" stroke="#e8d9bd" stroke-width="3.5" opacity="0.95"/>
+      <circle cx="402" cy="566" r="103" fill="none" stroke="#2b3a3b" stroke-width="3"/>
+      <g id="rearSpin" fill="none" stroke="#827968" stroke-width="1.7" opacity="0.66">
+        <line x1="308" y1="566" x2="496" y2="566"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(22.5 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(45 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(67.5 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(90 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(112.5 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(135 402 566)"/>
+        <line x1="308" y1="566" x2="496" y2="566" transform="rotate(157.5 402 566)"/>
+        <rect x="457" y="558" width="15" height="9" rx="4" fill="#e89057" stroke="#283a3a" stroke-width="2"/>
+        <line x1="402" y1="474" x2="402" y2="484" stroke="#c9bba1" stroke-width="3"/>
+      </g>
+      <circle cx="402" cy="566" r="15" fill="#e9dabc" stroke="#263b3b" stroke-width="4"/>
+      <circle cx="402" cy="566" r="5" fill="#2b4443"/>
+    </g>
+
+    <g id="frontWheel">
+      <circle cx="852" cy="566" r="120" fill="none" stroke="#252e31" stroke-width="17"/>
+      <circle cx="852" cy="566" r="110" fill="none" stroke="#e8d9bd" stroke-width="3.5" opacity="0.95"/>
+      <circle cx="852" cy="566" r="103" fill="none" stroke="#2b3a3b" stroke-width="3"/>
+      <g id="frontSpin" fill="none" stroke="#827968" stroke-width="1.7" opacity="0.66">
+        <line x1="758" y1="566" x2="946" y2="566"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(22.5 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(45 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(67.5 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(90 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(112.5 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(135 852 566)"/>
+        <line x1="758" y1="566" x2="946" y2="566" transform="rotate(157.5 852 566)"/>
+        <rect x="904" y="558" width="15" height="9" rx="4" fill="#eab04a" stroke="#283a3a" stroke-width="2"/>
+        <line x1="852" y1="474" x2="852" y2="484" stroke="#c9bba1" stroke-width="3"/>
+      </g>
+      <circle cx="852" cy="566" r="15" fill="#e9dabc" stroke="#263b3b" stroke-width="4"/>
+      <circle cx="852" cy="566" r="5" fill="#2b4443"/>
+    </g>
+
+    <!-- ░░ FENDERS ░░ -->
+    <g id="fenders" fill="none" stroke-linecap="round">
+      <path d="M 278 520 A 133 133 0 0 1 526 520" stroke="#203a3a" stroke-width="17"/>
+      <path d="M 278 520 A 133 133 0 0 1 526 520" stroke="#efe1c7" stroke-width="10"/>
+      <path d="M 291 510 A 133 133 0 0 1 486 494" stroke="#fff8ea" stroke-width="2.5" opacity="0.55"/>
+      <path d="M 728 520 A 133 133 0 0 1 976 520" stroke="#203a3a" stroke-width="17"/>
+      <path d="M 728 520 A 133 133 0 0 1 976 520" stroke="#efe1c7" stroke-width="10"/>
+      <path d="M 741 510 A 133 133 0 0 1 936 494" stroke="#fff8ea" stroke-width="2.5" opacity="0.55"/>
+    </g>
+
+    <!-- ░░ FAR CRANK + FAR LEG ░░ -->
+    <g id="farCrank" transform="rotate(200 632 593)" opacity="0.86">
+      <line x1="632" y1="593" x2="680" y2="593" stroke="#203a3a" stroke-width="12" stroke-linecap="round"/>
+      <line x1="632" y1="593" x2="680" y2="593" stroke="#7b847e" stroke-width="6" stroke-linecap="round"/>
+      <g id="farPedal" transform="rotate(-200 680 593)">
+        <rect x="660" y="586" width="40" height="14" rx="6" fill="#203a3a"/>
+        <rect x="665" y="589" width="30" height="6" rx="3" fill="#a7a38e"/>
+      </g>
+    </g>
+
+    <g id="farLeg">
+      <path id="farLegOutline" class="leg-outline" stroke-width="19" d="M 578 458 L 638 535 L 624 592"/>
+      <path id="farLegStroke" class="leg-stroke" stroke="#c27c43" stroke-width="10.5" d="M 578 458 L 638 535 L 624 592"/>
+      <g id="farFoot" transform="translate(624 585) rotate(-2)">
+        <path d="M -15 -4 C -10 -9 -2 -10 7 -7 L 24 -2 C 29 0 27 5 21 6 L 6 6 C 2 10 -6 10 -10 7 C -16 7 -20 4 -19 0 C -19 -2 -17 -4 -15 -4 Z"
+              fill="#d28b4c" stroke="#203a3a" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="none" stroke="#a96431" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+          <path d="M -7 4 L 7 2"/>
+          <path d="M -5 -2 L 10 -3"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ░░ FRAME ░░ -->
+    <g id="bicycleFrame">
+      <g id="drivetrain">
+        <path class="chain-line" d="M 402 551 C 483 552 551 557 611 563" fill="none" stroke="#293b3b" stroke-width="5" opacity="0.9"/>
+        <path class="chain-line" d="M 402 583 C 481 598 548 612 614 623" fill="none" stroke="#293b3b" stroke-width="5" opacity="0.9"/>
+      </g>
+
+      <path class="frame-outline" d="M 582 427 L 813 420
+                                         M 582 427 L 632 593
+                                         M 632 593 L 827 454
+                                         M 582 427 L 402 566
+                                         M 632 593 L 402 566"/>
+      <path class="frame-tube" d="M 582 427 L 813 420
+                                    M 582 427 L 632 593
+                                    M 632 593 L 827 454
+                                    M 582 427 L 402 566
+                                    M 632 593 L 402 566"/>
+      <path d="M 590 422 L 806 416" fill="none" stroke="#7ba89a" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- fork -->
+      <path d="M 827 454 C 837 491 845 529 852 566" fill="none" stroke="#203a3a" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 827 454 C 837 491 845 529 852 566" fill="none" stroke="#e9d9bc" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 833 469 C 839 496 845 525 849 549" fill="none" stroke="#2f6663" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- head tube -->
+      <path d="M 813 420 L 827 454" stroke="#203a3a" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 813 420 L 827 454" stroke="#2f6663" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 816 426 L 823 444" stroke="#82ad9f" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- seat post + saddle -->
+      <path d="M 570 409 L 582 427" stroke="#203a3a" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 570 409 L 582 427" stroke="#cfc1a8" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 518 401 C 516 391 528 384 546 383 L 592 383 C 609 383 614 392 603 399 C 584 410 540 412 518 401 Z"
+            fill="url(#saddleGrad)" stroke="#203a3a" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 531 392 C 551 389 579 389 595 391" fill="none" stroke="#b87b5d" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="538" cy="399" r="2" fill="#f0d8b5"/>
+      <circle cx="552" cy="400" r="2" fill="#f0d8b5"/>
+
+      <!-- chainring -->
+      <circle cx="632" cy="593" r="33" fill="#2e4847" stroke="#203a3a" stroke-width="4"/>
+      <circle cx="632" cy="593" r="20" fill="none" stroke="#e8d8ba" stroke-width="2.6" opacity="0.8"/>
+      <g stroke="#e8d8ba" stroke-width="2.2" opacity="0.65">
+        <line x1="632" y1="565" x2="632" y2="621"/>
+        <line x1="606" y1="574" x2="658" y2="612"/>
+        <line x1="606" y1="612" x2="658" y2="574"/>
+        <line x1="605" y1="593" x2="659" y2="593"/>
+      </g>
+      <circle cx="632" cy="593" r="7" fill="#e8d8ba" stroke="#203a3a" stroke-width="2"/>
+      <circle cx="402" cy="566" r="17" fill="#2e4847" stroke="#203a3a" stroke-width="3"/>
+      <circle cx="402" cy="566" r="5" fill="#e8d8ba"/>
+
+      <!-- handlebar -->
+      <path d="M 813 420 L 806 398" stroke="#203a3a" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 813 420 L 806 398" stroke="#cdbfa6" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 806 398 C 795 386 779 382 764 389" fill="none" stroke="#203a3a" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 806 398 C 795 386 779 382 764 389" fill="none" stroke="#355a57" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 769 387 L 750 381" stroke="#203a3a" stroke-width="17" stroke-linecap="round"/>
+      <path d="M 769 387 L 750 381" stroke="#e7d5b5" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 764 385 L 758 383" stroke="#db6754" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 791 390 L 782 407" fill="none" stroke="#203a3a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 782 407 L 776 408" fill="none" stroke="#203a3a" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- little bell -->
+      <circle cx="799" cy="387" r="8.5" fill="#eeb34b" stroke="#203a3a" stroke-width="2.5"/>
+      <path d="M 795 383 L 803 383" stroke="#fff2cd" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="799" cy="387" r="2" fill="#203a3a"/>
+    </g>
+
+    <!-- ░░ NEAR CRANK + NEAR LEG ░░ -->
+    <g id="nearCrank" transform="rotate(150 632 593)">
+      <line x1="632" y1="593" x2="680" y2="593" stroke="#203a3a" stroke-width="13" stroke-linecap="round"/>
+      <line x1="632" y1="593" x2="680" y2="593" stroke="#d4c5aa" stroke-width="7" stroke-linecap="round"/>
+      <g id="nearPedal" transform="rotate(-150 680 593)">
+        <rect x="659" y="585" width="42" height="15" rx="6" fill="#203a3a"/>
+        <rect x="664" y="588" width="32" height="6.5" rx="3.2" fill="#f1e2c5"/>
+      </g>
+    </g>
+
+    <g id="nearLeg">
+      <path id="nearLegOutline" class="leg-outline" stroke-width="19" d="M 604 464 L 666 537 L 632 585"/>
+      <path id="nearLegStroke" class="leg-stroke" stroke="#e29a54" stroke-width="11" d="M 604 464 L 666 537 L 632 585"/>
+      <g id="nearFoot" transform="translate(632 585) rotate(-4)">
+        <path d="M -15 -4 C -10 -9 -2 -10 7 -7 L 24 -2 C 29 0 27 5 21 6 L 6 6 C 2 10 -6 10 -10 7 C -16 7 -20 4 -19 0 C -19 -2 -17 -4 -15 -4 Z"
+              fill="#e7a05c" stroke="#203a3a" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="none" stroke="#b96f36" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+          <path d="M -7 4 L 7 2"/>
+          <path d="M -5 -2 L 10 -3"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ░░ PELICAN ░░ -->
+    <g id="rider">
+      <!-- tail feathers -->
+      <g id="tailFeathers" fill="url(#plumageGrad)" stroke="#203a3a" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M 507 417 C 480 407 453 388 430 360 C 462 367 486 378 505 394 C 494 400 499 409 507 417 Z"/>
+        <path d="M 502 408 C 475 397 453 379 435 352 C 464 360 486 371 507 386 C 496 392 498 400 502 408 Z" fill="#f4e6ce"/>
+      </g>
+
+      <!-- body -->
+      <path id="body" d="M 500 445
+                           C 467 414 476 356 515 328
+                           C 550 302 614 304 650 338
+                           C 684 370 681 422 653 455
+                           C 625 486 566 499 529 482
+                           C 510 473 504 459 500 445 Z"
+            fill="url(#plumageGrad)" stroke="#203a3a" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M 505 457 C 540 490 607 493 649 461
+               C 639 487 597 503 551 494
+               C 526 489 510 475 505 457 Z"
+            fill="#ead7b9" opacity="0.7"/>
+      <g fill="none" stroke="#e2cfb1" stroke-width="2.2" stroke-linecap="round" opacity="0.75">
+        <path d="M 520 443 C 542 457 566 463 590 461"/>
+        <path d="M 536 463 C 556 474 579 478 600 474"/>
+        <path d="M 621 355 C 634 371 640 391 637 411"/>
+      </g>
+
+      <!-- neck -->
+      <path d="M 648 372 C 686 338 670 300 710 274 C 727 263 745 259 762 262"
+            fill="none" stroke="#203a3a" stroke-width="63" stroke-linecap="round"/>
+      <path d="M 648 372 C 686 338 670 300 710 274 C 727 263 745 259 762 262"
+            fill="none" stroke="url(#plumageGrad)" stroke-width="55" stroke-linecap="round"/>
+
+      <!-- near wing reaching the handlebar -->
+      <g id="wing">
+        <path d="M 586 344
+                 C 624 334 662 346 696 369
+                 C 722 386 748 394 773 398
+                 C 786 400 792 411 781 419
+                 C 766 430 733 424 706 413
+                 C 674 400 642 390 611 380
+                 C 584 371 565 350 586 344 Z"
+              fill="url(#wingGrad)" stroke="#203a3a" stroke-width="3.8" stroke-linejoin="round"/>
+        <g fill="none" stroke="#ddc8a7" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
+          <path d="M 610 355 C 650 365 690 383 724 401"/>
+          <path d="M 660 377 C 691 392 718 403 746 410"/>
+          <path d="M 702 401 C 727 409 748 413 770 410"/>
+        </g>
+        <path d="M 770 409 C 781 412 785 401 777 397" fill="none" stroke="#203a3a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <!-- scarf ribbons -->
+      <g id="scarfTails" fill="none" stroke-linecap="round">
+        <path id="scarfTailAOutline" d="M 699 323 C 663 306 624 292 583 286" stroke="#203a3a" stroke-width="22"/>
+        <path id="scarfTailA" d="M 699 323 C 663 306 624 292 583 286" stroke="#db6754" stroke-width="14"/>
+        <path id="scarfTailBOutline" d="M 699 333 C 666 338 626 323 578 316" stroke="#203a3a" stroke-width="18"/>
+        <path id="scarfTailB" d="M 699 333 C 666 338 626 323 578 316" stroke="#db6754" stroke-width="10"/>
+        <path d="M 661 306 C 642 300 627 296 614 294" stroke="#f08a72" stroke-width="3" opacity="0.7"/>
+      </g>
+
+      <!-- scarf band + knot -->
+      <path d="M 652 358 C 670 345 685 329 703 322" fill="none" stroke="#203a3a" stroke-width="31" stroke-linecap="round"/>
+      <path d="M 652 358 C 670 345 685 329 703 322" fill="none" stroke="#db6754" stroke-width="23" stroke-linecap="round"/>
+      <circle cx="704" cy="323" r="13.5" fill="#db6754" stroke="#203a3a" stroke-width="3.5"/>
+      <path d="M 699 318 C 703 321 705 326 704 330" fill="none" stroke="#b34c3f" stroke-width="2.3" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- head -->
+      <g id="headGroup">
+        <path d="M 744 235 C 726 226 712 226 701 235 C 716 238 731 245 742 253 Z"
+              fill="#f2e2c8" stroke="#203a3a" stroke-width="3" stroke-linejoin="round"/>
+
+        <ellipse cx="792" cy="259" rx="56" ry="47" transform="rotate(-7 792 259)"
+                 fill="url(#plumageGrad)" stroke="#203a3a" stroke-width="3.8"/>
+
+        <!-- pouch -->
+        <g id="pouchGroup">
+          <path d="M 836 283
+                   C 846 330 878 359 914 353
+                   C 945 348 964 325 970 299
+                   C 945 311 901 310 870 302
+                   C 851 296 841 290 836 283 Z"
+                fill="url(#pouchGrad)" stroke="#203a3a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M 855 306 C 880 328 914 335 944 319" fill="none" stroke="#d2833f" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+          <path d="M 866 321 C 887 337 912 340 931 332" fill="none" stroke="#ffdca0" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+        </g>
+
+        <!-- upper beak -->
+        <path d="M 830 249
+                 C 868 251 918 263 958 281
+                 C 972 287 976 296 966 301
+                 C 949 309 901 305 860 296
+                 C 841 292 825 284 825 268
+                 C 825 258 827 252 830 249 Z"
+              fill="url(#beakGrad)" stroke="#203a3a" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M 841 260 C 876 263 912 272 943 284" fill="none" stroke="#ffe1a8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+        <ellipse cx="850" cy="268" rx="3.4" ry="2" fill="#a95b26" transform="rotate(7 850 268)"/>
+
+        <!-- cheek, eye, helmet -->
+        <ellipse cx="812" cy="281" rx="15" ry="8" fill="#e58b73" opacity="0.24"/>
+
+        <g class="eye">
+          <circle cx="814" cy="248" r="11" fill="#fff9e9" stroke="#203a3a" stroke-width="2.4"/>
+          <circle cx="816" cy="249" r="6" fill="#223c3c"/>
+          <circle cx="814" cy="246" r="2" fill="#fffdf4"/>
+        </g>
+
+        <path d="M 738 245
+                 C 738 214 759 194 789 190
+                 C 822 186 847 204 856 232
+                 C 847 228 836 227 826 228
+                 C 810 222 786 222 766 228
+                 C 756 231 746 237 738 245 Z"
+              fill="url(#helmetGrad)" stroke="#203a3a" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M 842 226 C 856 224 870 228 878 236 C 863 243 848 241 838 234 Z"
+              fill="#b84339" stroke="#203a3a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 782 192 C 788 206 791 218 792 230" fill="none" stroke="#f7e7c9" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+        <path d="M 815 195 C 819 207 822 218 823 228" fill="none" stroke="#f7e7c9" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        <g fill="#7f332d" opacity="0.48">
+          <ellipse cx="765" cy="215" rx="8" ry="3.4" transform="rotate(-16 765 215)"/>
+          <ellipse cx="790" cy="207" rx="9" ry="3.4" transform="rotate(-5 790 207)"/>
+        </g>
+        <path d="M 747 247 C 743 268 753 285 772 296" fill="none" stroke="#884336" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="751" cy="263" r="2.4" fill="#eeb34b" stroke="#203a3a" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- ░░ FOREGROUND GRASS ░░ -->
+    <g class="foreground-grass grass-left" fill="#315845" opacity="0.95">
+      <path d="M 12 766 C 30 708 22 670 -6 638 C 40 670 62 710 61 766 Z"/>
+      <path d="M 54 768 C 72 706 64 666 48 626 C 88 670 99 716 96 768 Z"/>
+      <path d="M 30 766 C 21 722 28 680 44 650 C 36 698 42 734 50 766 Z" fill="#3b6551"/>
+      <path d="M 0 766 C 5 728 21 696 44 674 C 22 706 17 736 18 766 Z" fill="#294f3e"/>
+    </g>
+
+    <g class="foreground-grass grass-right" fill="#315845" opacity="0.92">
+      <path d="M 1190 766 C 1176 710 1186 670 1212 640 C 1168 672 1145 712 1144 766 Z"/>
+      <path d="M 1152 768 C 1138 706 1148 664 1166 628 C 1125 670 1111 716 1110 768 Z"/>
+      <path d="M 1170 766 C 1179 720 1171 682 1156 652 C 1165 700 1160 734 1154 766 Z" fill="#3b6551"/>
+      <path d="M 1206 766 C 1201 726 1187 696 1168 676 C 1188 706 1195 736 1194 766 Z" fill="#294f3e"/>
+    </g>
+
+    <!-- a soft vignette keeps the eye on the rider -->
+    <rect x="0" y="0" width="1200" height="760" fill="none" stroke="#e4d7bf" stroke-width="0" pointer-events="none"/>
+  </svg>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const DEG = 180 / Math.PI;
+  const BB = { x: 632, y: 593 };
+  const PEDAL_RADIUS = 48;
+  const WHEEL_SPEED = 2.8;   // radians / second
+  const CRANK_SPEED = 2.0;   // radians / second
+
+  const byId = (id) => document.getElementById(id);
+
+  const els = {
+    rearSpin: byId('rearSpin'),
+    frontSpin: byId('frontSpin'),
+    rider: byId('rider'),
+    headGroup: byId('headGroup'),
+    pouchGroup: byId('pouchGroup'),
+    nearCrank: byId('nearCrank'),
+    farCrank: byId('farCrank'),
+    nearPedal: byId('nearPedal'),
+    farPedal: byId('farPedal'),
+    nearLegOutline: byId('nearLegOutline'),
+    nearLegStroke: byId('nearLegStroke'),
+    nearFoot: byId('nearFoot'),
+    farLegOutline: byId('farLegOutline'),
+    farLegStroke: byId('farLegStroke'),
+    farFoot: byId('farFoot'),
+    scarfTailAOutline: byId('scarfTailAOutline'),
+    scarfTailA: byId('scarfTailA'),
+    scarfTailBOutline: byId('scarfTailBOutline'),
+    scarfTailB: byId('scarfTailB')
+  };
+
+  const legs = {
+    near: {
+      hip: { x: 604, y: 464 },
+      l1: 96,
+      l2: 96,
+      tilt: -4,
+      outline: els.nearLegOutline,
+      stroke: els.nearLegStroke,
+      foot: els.nearFoot
+    },
+    far: {
+      hip: { x: 578, y: 458 },
+      l1: 94,
+      l2: 100,
+      tilt: -2,
+      outline: els.farLegOutline,
+      stroke: els.farLegStroke,
+      foot: els.farFoot
+    }
+  };
+
+  const state = {
+    wheelAngle: 0.9,
+    crankAngle: 1.45,
+    lastTime: 0
+  };
+
+  function solveKnee(hip, foot, l1, l2) {
+    const dx = foot.x - hip.x;
+    const dy = foot.y - hip.y;
+    const d = Math.max(Math.hypot(dx, dy), 0.001);
+    const ux = dx / d;
+    const uy = dy / d;
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+
+    // Put the knee on the leading (right-hand) side of the hip-to-foot line.
+    return {
+      x: hip.x + ux * a + uy * h,
+      y: hip.y + uy * a - ux * h
+    };
+  }
+
+  function updateLeg(leg, hipY, angle) {
+    const pedalX = BB.x + PEDAL_RADIUS * Math.cos(angle);
+    const pedalY = BB.y + PEDAL_RADIUS * Math.sin(angle);
+    const foot = { x: pedalX, y: pedalY - 7 };
+    const hip = { x: leg.hip.x, y: hipY };
+    const knee = solveKnee(hip, foot, leg.l1, leg.l2);
+
+    const d = `M ${hip.x.toFixed(1)} ${hip.y.toFixed(1)}
+               L ${knee.x.toFixed(1)} ${knee.y.toFixed(1)}
+               L ${foot.x.toFixed(1)} ${foot.y.toFixed(1)}`;
+
+    leg.outline.setAttribute('d', d);
+    leg.stroke.setAttribute('d', d);
+    leg.foot.setAttribute(
+      'transform',
+      `translate(${foot.x.toFixed(1)} ${foot.y.toFixed(1)}) rotate(${leg.tilt})`
+    );
+  }
+
+  function updateScene(time, dt) {
+    state.wheelAngle += WHEEL_SPEED * dt;
+    state.crankAngle += CRANK_SPEED * dt;
+
+    const wheelDeg = state.wheelAngle * DEG;
+    els.rearSpin.setAttribute('transform', `rotate(${wheelDeg.toFixed(2)} 402 566)`);
+    els.frontSpin.setAttribute('transform', `rotate(${wheelDeg.toFixed(2)} 852 566)`);
+
+    const bob = Math.sin(state.crankAngle * 2 + 0.35) * 2.4;
+    els.rider.setAttribute('transform', `translate(0 ${bob.toFixed(2)})`);
+
+    const nearAngle = state.crankAngle + Math.PI / 2;
+    const farAngle = nearAngle + Math.PI;
+    const nearDeg = nearAngle * DEG;
+    const farDeg = farAngle * DEG;
+
+    els.nearCrank.setAttribute('transform', `rotate(${nearDeg.toFixed(2)} 632 593)`);
+    els.nearPedal.setAttribute('transform', `rotate(${(-nearDeg).toFixed(2)} 680 593)`);
+    els.farCrank.setAttribute('transform', `rotate(${farDeg.toFixed(2)} 632 593)`);
+    els.farPedal.setAttribute('transform', `rotate(${(-farDeg).toFixed(2)} 680 593)`);
+
+    updateLeg(legs.near, legs.near.hip.y + bob, nearAngle);
+    updateLeg(legs.far, legs.far.hip.y + bob, farAngle);
+
+    const nod = Math.sin(time * 1.65) * 1.25 + Math.sin(state.crankAngle * 2) * 0.35;
+    els.headGroup.setAttribute('transform', `rotate(${nod.toFixed(2)} 755 292)`);
+
+    const pouchWobble = Math.sin(time * 2.3 + 1.0) * 1.15;
+    els.pouchGroup.setAttribute(
+      'transform',
+      `rotate(${pouchWobble.toFixed(2)} 838 285)`
+    );
+
+    const p = time * 4.0;
+    const tailA = `M 699 323
+                   C ${(663 + 3 * Math.sin(p * 0.8)).toFixed(1)} ${(306 + 5 * Math.sin(p + 0.3)).toFixed(1)},
+                     ${(624 + 2 * Math.sin(p * 0.9 + 0.8)).toFixed(1)} ${(292 + 9 * Math.sin(p + 1.0)).toFixed(1)},
+                     ${(583 + 2 * Math.sin(p * 0.7)).toFixed(1)} ${(286 + 13 * Math.sin(p + 1.5)).toFixed(1)}`;
+    const tailB = `M 699 333
+                   C ${(666 + 2 * Math.sin(p * 0.8 + 1.7)).toFixed(1)} ${(338 + 5 * Math.sin(p + 1.7)).toFixed(1)},
+                     ${(626 + 2 * Math.sin(p * 0.9 + 2.2)).toFixed(1)} ${(323 + 8 * Math.sin(p + 2.2)).toFixed(1)},
+                     ${(578 + 3 * Math.sin(p * 0.7 + 2.7)).toFixed(1)} ${(316 + 12 * Math.sin(p + 2.7)).toFixed(1)}`;
+
+    els.scarfTailAOutline.setAttribute('d', tailA);
+    els.scarfTailA.setAttribute('d', tailA);
+    els.scarfTailBOutline.setAttribute('d', tailB);
+    els.scarfTailB.setAttribute('d', tailB);
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    // A composed still frame for visitors who prefer reduced motion.
+    state.wheelAngle = 0.55;
+    state.crankAngle = 1.25;
+    updateScene(1.2, 0);
+  } else {
+    updateScene(0, 0);
+
+    const tick = (now) => {
+      if (!state.lastTime) state.lastTime = now;
+      const dt = Math.min(0.05, (now - state.lastTime) / 1000);
+      state.lastTime = now;
+      updateScene(now / 1000, dt);
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+
+    document.addEventListener('visibilitychange', () => {
+      state.lastTime = performance.now();
+    });
+  }
+})();
+</script>
+</body>
+</html>

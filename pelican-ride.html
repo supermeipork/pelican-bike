@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鹈鹕骑行</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Gallery print: a lit poster on a deep-teal wall. */
+  :root {
+    --wall-top: #2a5c53;
+    --wall-mid: #173c36;
+    --wall-deep: #0a1f1c;
+    --mat: #f1e6d1;
+    --cream: #ece1cb;
+    --sage: #93b0a3;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: clamp(18px, 4vh, 42px);
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    background: radial-gradient(120% 85% at 50% 20%, var(--wall-top) 0%, var(--wall-mid) 48%, var(--wall-deep) 100%);
+    color: var(--cream);
+    font-family: var(--sans);
+  }
+  .print {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 2.1vh, 18px);
+  }
+  .frame {
+    width: min(1120px, 100%);
+    width: min(1120px, 100%, calc((100svh - 164px) * 1.5384615));
+    padding: clamp(5px, 0.7vw, 9px);
+    background: var(--mat);
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 1px rgba(80, 60, 35, 0.25),
+      0 34px 70px -30px rgba(0, 0, 0, 0.8),
+      0 10px 24px -16px rgba(0, 0, 0, 0.55);
+  }
+  .scene { display: block; width: 100%; height: auto; border-radius: 1px; }
+  .plaque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .plaque h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.1rem + 0.4vw, 19px);
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    padding-left: 0.26em;
+    color: var(--cream);
+  }
+  .plaque p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+  @media (max-width: 480px) {
+    .plaque h1 { font-size: 15px; letter-spacing: 0.22em; padding-left: 0.22em; }
+    .plaque p { font-size: 9px; letter-spacing: 0.24em; padding-left: 0.24em; }
+  }
+</style>
+</head>
+<body>
+<figure class="print" lang="zh-CN">
+  <div class="frame">
+    <svg class="scene" viewBox="0 0 800 520" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="scene-title">鹈鹕骑行</title>
+      <desc id="scene-desc">一只白色鹈鹕围着红围巾，骑着青绿色自行车穿过暮色中的丘陵。车轮转动，蹼足踩着踏板，围巾和尾羽随风摆动。</desc>
+
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9fcfe4"/>
+          <stop offset="0.45" stop-color="#d5e9ea"/>
+          <stop offset="0.8" stop-color="#f9e7c4"/>
+          <stop offset="1" stop-color="#ffdfae"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe4a1" stop-opacity="0.65"/>
+          <stop offset="0.55" stop-color="#ffd98a" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e7d8bd"/>
+          <stop offset="1" stop-color="#d7c19f"/>
+        </linearGradient>
+
+        <g id="wheelArt">
+          <circle r="64" fill="none" stroke="#37332c" stroke-width="9"/>
+          <circle r="55" fill="none" stroke="#f4e8d2" stroke-width="4"/>
+          <path d="M0 -55 V55 M-55 0 H55 M-38.9 -38.9 L38.9 38.9 M-38.9 38.9 L38.9 -38.9" stroke="#f4e8d2" stroke-width="2" opacity="0.85"/>
+          <circle r="6" fill="#37332c"/>
+          <circle r="2.2" fill="#f4e8d2"/>
+          <circle cx="0" cy="-55" r="3.2" fill="#e89a44"/>
+        </g>
+
+        <g id="cloudTile">
+          <g fill="#fffaf0" opacity="0.9">
+            <ellipse cx="250" cy="94" rx="42" ry="13"/>
+            <ellipse cx="232" cy="85" rx="24" ry="12"/>
+            <ellipse cx="270" cy="84" rx="20" ry="11"/>
+          </g>
+          <g fill="#fffaf0" opacity="0.75">
+            <ellipse cx="620" cy="66" rx="54" ry="14"/>
+            <ellipse cx="598" cy="57" rx="26" ry="12"/>
+            <ellipse cx="644" cy="55" rx="22" ry="11"/>
+          </g>
+          <g fill="#fffaf0" opacity="0.82">
+            <ellipse cx="880" cy="130" rx="34" ry="10"/>
+            <ellipse cx="866" cy="122" rx="18" ry="9"/>
+          </g>
+          <g fill="#fffaf0" opacity="0.7">
+            <ellipse cx="958" cy="190" rx="24" ry="8"/>
+          </g>
+        </g>
+
+        <g id="backTile">
+          <path d="M0 352 C80 352 120 300 220 306 C320 312 330 344 420 340 C510 336 540 296 630 304 C720 312 740 352 800 352 L800 470 L0 470 Z" fill="#cfe2bd"/>
+          <g>
+            <rect x="217" y="300" width="6" height="7" rx="2" fill="#8b7c62"/>
+            <ellipse cx="220" cy="295" rx="14" ry="12" fill="#9fbb8c"/>
+            <ellipse cx="209" cy="299" rx="10" ry="9" fill="#9fbb8c"/>
+          </g>
+          <g>
+            <rect x="627" y="298" width="5" height="6" rx="2" fill="#8b7c62"/>
+            <ellipse cx="630" cy="293" rx="12" ry="10" fill="#9fbb8c"/>
+            <ellipse cx="621" cy="297" rx="8" ry="7" fill="#9fbb8c"/>
+          </g>
+          <ellipse cx="420" cy="336" rx="13" ry="7" fill="#b3c9a0"/>
+        </g>
+
+        <g id="frontTile">
+          <path d="M0 376 C90 376 130 340 230 348 C330 356 360 372 440 362 C520 352 560 330 650 340 C740 350 760 376 800 376 L800 470 L0 470 Z" fill="#aecda2"/>
+          <ellipse cx="230" cy="340" rx="16" ry="10" fill="#8aad78"/>
+          <ellipse cx="217" cy="344" rx="9" ry="6" fill="#8aad78"/>
+          <ellipse cx="650" cy="332" rx="14" ry="9" fill="#8aad78"/>
+          <ellipse cx="661" cy="336" rx="8" ry="6" fill="#8aad78"/>
+        </g>
+      </defs>
+
+      <!-- sky, sun, birds -->
+      <rect width="800" height="520" fill="url(#sky)"/>
+      <circle cx="140" cy="112" r="92" fill="url(#sunGlow)"/>
+      <circle cx="140" cy="112" r="38" fill="#ffd98a"/>
+
+      <!-- drifting clouds -->
+      <g>
+        <use href="#cloudTile"/>
+        <use href="#cloudTile" x="1000"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-1000 0" dur="70s" repeatCount="indefinite"/>
+      </g>
+
+      <g fill="none" stroke="#5f7f79" stroke-width="2" stroke-linecap="round" opacity="0.45">
+        <path d="M196 142 q7 -6 14 0 q7 -6 14 0"/>
+        <path d="M236 126 q5 -5 10 0 q5 -5 10 0"/>
+      </g>
+
+      <!-- rolling hills -->
+      <g>
+        <use href="#backTile"/>
+        <use href="#backTile" x="800"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-800 0" dur="34s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <use href="#frontTile"/>
+        <use href="#frontTile" x="800"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-800 0" dur="20s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- road -->
+      <rect y="452" width="800" height="68" fill="url(#road)"/>
+      <rect y="452" width="800" height="3" fill="#c9b28d" opacity="0.8"/>
+      <line x1="-100" y1="490" x2="900" y2="490" stroke="#bda67f" stroke-width="5" stroke-dasharray="44 36" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" from="0" to="80" dur="0.6s" repeatCount="indefinite"/>
+      </line>
+      <ellipse cx="416" cy="452" rx="206" ry="9" fill="#6a5a3f" opacity="0.12"/>
+
+      <!-- bicycle -->
+      <g id="bike">
+        <g transform="translate(300 386)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.2s" repeatCount="indefinite"/>
+            <use href="#wheelArt"/>
+          </g>
+        </g>
+        <g transform="translate(532 386)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.2s" repeatCount="indefinite"/>
+            <use href="#wheelArt"/>
+          </g>
+        </g>
+
+        <g fill="none" stroke="#276f67" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M386 320 L300 386"/>
+          <path d="M414 402 L300 386"/>
+          <path d="M386 320 L414 402"/>
+          <path d="M414 402 L504 354"/>
+          <path d="M386 320 L500 320"/>
+          <path d="M500 320 L508 356"/>
+          <path d="M508 356 L532 386"/>
+        </g>
+        <path d="M386 320 L383 307" fill="none" stroke="#276f67" stroke-width="5" stroke-linecap="round"/>
+        <path d="M500 320 L497 303" fill="none" stroke="#276f67" stroke-width="5" stroke-linecap="round"/>
+        <path d="M497 303 C507 297 517 294 532 296" fill="none" stroke="#276f67" stroke-width="5" stroke-linecap="round"/>
+        <path d="M524 296.5 L540 295.5" fill="none" stroke="#37332c" stroke-width="9" stroke-linecap="round"/>
+        <path d="M354 312 Q368 302 396 304 Q414 306 414 311 Q400 318 370 317 Q354 316 354 312 Z" fill="#7d5338"/>
+
+        <g stroke="#6d6152" stroke-width="2.4" fill="none" stroke-dasharray="5 3" opacity="0.9">
+          <path d="M414 386 L300 378"/>
+          <path d="M414 418 L300 394"/>
+        </g>
+        <circle cx="300" cy="386" r="8" fill="none" stroke="#e8d9bd" stroke-width="3"/>
+        <circle cx="414" cy="402" r="16" fill="#e8d9bd" stroke="#37332c" stroke-width="3"/>
+      </g>
+
+      <!-- pedalling legs -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#cf7f38" stroke-width="6.5" d="M388 314 Q394 360 388 402">
+          <animate attributeName="d" dur="1.3s" repeatCount="indefinite"
+            values="M388 314 Q394 360 388 402;M388 314 Q407 347 414 376;M388 314 Q420 360 440 402;M388 314 Q407 373 414 428;M388 314 Q394 360 388 402"/>
+        </path>
+        <path stroke="#ef9447" stroke-width="6.5" d="M396 312 Q428 361 440 402">
+          <animate attributeName="d" dur="1.3s" repeatCount="indefinite"
+            values="M396 312 Q428 361 440 402;M396 312 Q415 374 414 428;M396 312 Q402 361 388 402;M396 312 Q415 348 414 376;M396 312 Q428 361 440 402"/>
+        </path>
+      </g>
+
+      <!-- crank, pedals, webbed feet -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 414 402" to="360 414 402" dur="1.3s" repeatCount="indefinite"/>
+        <line x1="414" y1="402" x2="388" y2="402" stroke="#6b6055" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(388 402)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="1.3s" repeatCount="indefinite"/>
+            <rect x="-11" y="-2.5" width="22" height="5" rx="2.5" fill="#37332c"/>
+            <path d="M-10 -3 C-13 -8 -6 -12 2 -12 C9 -12 15 -9 18 -5 C20 -2 17 1 13 0 C8 -1 4 1 -1 1 C-6 1 -10 2 -12 0 C-14 -1 -12 -2 -10 -3 Z" fill="#cf7f38"/>
+            <path d="M2 -1 C6 -4 10 -5 14 -3" fill="none" stroke="#b56a2c" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          </g>
+        </g>
+        <line x1="414" y1="402" x2="440" y2="402" stroke="#37332c" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(440 402)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="1.3s" repeatCount="indefinite"/>
+            <rect x="-11" y="-2.5" width="22" height="5" rx="2.5" fill="#37332c"/>
+            <path d="M-10 -3 C-13 -8 -6 -12 2 -12 C9 -12 15 -9 18 -5 C20 -2 17 1 13 0 C8 -1 4 1 -1 1 C-6 1 -10 2 -12 0 C-14 -1 -12 -2 -10 -3 Z" fill="#ef9447"/>
+            <path d="M2 -1 C6 -4 10 -5 14 -3" fill="none" stroke="#c9762e" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- pelican -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.3s" repeatCount="indefinite"/>
+
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 310 274;-5 310 274;0 310 274" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
+          <path d="M312 266 C288 258 266 262 246 274 C264 280 284 282 306 280 Z" fill="#f3e9d6"/>
+          <path d="M310 280 C288 282 270 292 256 306 C276 304 292 298 312 290 Z" fill="#eadfc7"/>
+        </g>
+
+        <g transform="rotate(6 378 262)">
+          <ellipse cx="378" cy="262" rx="88" ry="62" fill="#fbf6e9"/>
+          <path d="M304 278 C320 308 368 326 420 312 C444 305 454 292 458 280 C448 302 410 316 372 312 C334 308 314 296 304 278 Z" fill="#eadfc7" opacity="0.75"/>
+          <path d="M326 258 C350 272 378 278 404 270" fill="none" stroke="#e3d6bd" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <g>
+          <path d="M398 234 C448 238 496 260 526 294 C516 304 494 304 474 294 C450 280 422 268 394 262 Z" fill="#eee1c9"/>
+          <path d="M416 250 C442 260 468 272 490 290" fill="none" stroke="#d9c8a9" stroke-width="2" stroke-linecap="round"/>
+          <path d="M436 260 C458 268 476 280 492 294" fill="none" stroke="#d9c8a9" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 448 140;-4 448 140;0 448 140" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.1s" repeatCount="indefinite"/>
+          <path d="M450 137 C438 131 424 128 410 127 C420 135 430 139 440 142 C444 141 448 139 450 137 Z" fill="#f0e4cc"/>
+          <path d="M446 144 C434 143 422 145 410 150 C422 152 434 151 444 148 Z" fill="#e9dcc3"/>
+        </g>
+
+        <path d="M434 246 C436 210 446 186 460 168" fill="none" stroke="#fbf6e9" stroke-width="38" stroke-linecap="round"/>
+        <ellipse cx="470" cy="156" rx="32" ry="30" fill="#fbf6e9"/>
+
+        <path d="M490 158 C500 202 546 222 594 214 C624 208 642 182 649 154 C610 150 560 152 520 156 C504 158 494 160 490 158 Z" fill="#ffd07a"/>
+        <path d="M512 182 C540 198 584 202 618 186" fill="none" stroke="#efa53c" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+        <path d="M482 146 C524 137 602 140 650 149 C659 151 660 158 650 161 C604 157 540 160 486 170 C476 162 474 152 482 146 Z" fill="#f4a83f"/>
+        <path d="M500 144 C540 139 604 143 644 151" fill="none" stroke="#ffc164" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+        <path d="M512 151 q4 -1 7 1" fill="none" stroke="#d98a2c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M642 150 C652 151 656 157 652 161 C650 157 646 155 641 155 Z" fill="#dd8f2f"/>
+
+        <g transform="translate(484 137)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.12;1 1;1 1" keyTimes="0;0.9;0.93;0.96;1" dur="5.2s" repeatCount="indefinite"/>
+            <circle r="5" fill="#2f2a24"/>
+            <circle cx="1.6" cy="-1.6" r="1.6" fill="#fff9ec"/>
+          </g>
+        </g>
+
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 440 206;5 440 206;0 440 206" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.9s" repeatCount="indefinite"/>
+          <path d="M442 198 C416 184 388 184 362 194 C382 201 404 208 428 210 Z" fill="#e1543f"/>
+          <path d="M440 208 C414 214 394 226 378 242 C400 238 420 230 438 220 Z" fill="#cc4738"/>
+        </g>
+        <ellipse cx="447" cy="203" rx="23" ry="10" transform="rotate(18 447 203)" fill="#e1543f"/>
+        <circle cx="435" cy="209" r="6.5" fill="#d94c3b"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="plaque">
+    <h1>鹈鹕骑行</h1>
+    <p lang="en">SVG · Looping Animation</p>
+  </figcaption>
+</figure>
+
+<script>
+  (function () {
+    var svg = document.querySelector(".scene");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!svg) return;
+    function sync() {
+      if (reduce.matches) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    }
+    sync();
+    if (reduce.addEventListener) reduce.addEventListener("change", sync);
+  })();
+</script>
+</body>
+</html>
